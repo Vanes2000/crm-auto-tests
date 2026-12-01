@@ -1,30 +1,42 @@
 package crm.preset.api.account;
 
 import crm.preset.api.account.dto.RequestBody;
-import crm.preset.auth.AuthApiClient;
-import crm.preset.auth.AuthClient;
+
 import crm.preset.base.BaseApiClient;
-import crm.preset.model.AccountContext;
-import crm.preset.role.Role;
 import io.restassured.RestAssured;
-import io.restassured.builder.RequestSpecBuilder;
-import io.restassured.http.ContentType;
-import io.restassured.specification.RequestSpecification;
-import jdk.jfr.RecordingState;
-import net.datafaker.Faker;
+
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.notNullValue;
 
 
 public class AccountApiClient extends BaseApiClient {
 
 
-	public Object createAccount(AccountContext accountContext,Role role,AuthClient authClient) {
-//		restAssured().given()
-//				.auth().oauth2(authClient.getToken())
-//				.spec();
+    public long createAccount(String token, RequestBody body) {
 
+        if (token == null || token.isBlank()) {
+            throw new IllegalArgumentException("token не должен быть null");
+        }
 
-		return null;
-	}
+        if (body == null) {
+            throw new IllegalArgumentException("body не должен быть null");
+        }
 
+        long id = RestAssured.given()
+                .spec(baseSpec())
+                .body(body)
+                .auth().oauth2(token)
+                .when()
+                .post("/set/account")
+                .then()
+                .statusCode(200)
+                .body("code", equalTo(1))
+                .body("id", notNullValue())
+                .extract()
+                .jsonPath()
+                .getLong("id");
+
+        return id;
+    }
 
 }
