@@ -1,17 +1,27 @@
 package crm.preset.db.account;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
-import org.springframework.stereotype.Repository;
 
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
+import java.sql.Types;
+import java.time.LocalDate;
 
-@Repository
+
 public class AccountRepository {
 
-	private JdbcTemplate jdbcTemplate;
+	private final JdbcTemplate jdbcTemplate;
+
+	public AccountRepository(JdbcTemplate jdbcTemplate) {
+		this.jdbcTemplate = jdbcTemplate;
+	}
 
 	private static final String INSERT_ACCOUNT = "INSERT INTO sys_account (" +
 			"username,name,fio," +
@@ -35,33 +45,49 @@ public class AccountRepository {
 			"account_id,direction_id) VALUES" +
 			"(?,?);";
 
-	KeyHolder keyHolder = new GeneratedKeyHolder();
+    public long insertRoot(String username,String password,String fio,String name) {
+		KeyHolder keyHolder = new GeneratedKeyHolder();
 
-	public long insertRoot(String username,String password,String fio,String name) {
 		jdbcTemplate.update(connection -> {
 			PreparedStatement ps = connection.prepareStatement(INSERT_ACCOUNT,Statement.RETURN_GENERATED_KEYS);
-			ps.setString(1,username);
-			ps.setString(2,password);
-			ps.setString(3,fio);
-			ps.setString(4,name);
+			ps.setString(1, username);                               // username
+			ps.setString(2, name);                                   // name
+			ps.setString(3, fio);                                    // fio
+			ps.setString(4, password);                               // password
+			ps.setDate(5, Date.valueOf(LocalDate.of(1992, 6, 26)));  // birthday
+			ps.setString(6, "root@gmail.com");                       // email
+			ps.setString(7, "88005553535");                          // telefon
+			ps.setNull(8, Types.VARCHAR);                            // comment
+			ps.setInt(9, 4);                                         // permission_id
+			ps.setString(10, "[]");                                  // object_json
+			ps.setString(11, "[1,2,4,6,7]");                         // direction_json
+			ps.setString(12, "[1,2,3,4,5,6,7,8,9,10,11,12,13]");     // object_types
+			ps.setInt(13, 0);                                        // disabled
+			ps.setInt(14, 0);                                        // del
+			ps.setString(15, "#000000");                             // color
+			ps.setInt(16, -1);                                       // chief_id
+			ps.setInt(17, 1);                                        // is_chief
+			ps.setNull(18, Types.BIGINT);                            // chat_id
+			ps.setNull(19, Types.BIGINT);                            // viewer_id
+			ps.setInt(20, 0);                                        // bot_action
+			ps.setInt(21, 0);                                        // bot_action_step
+			ps.setInt(22, 0);                                        // bot_cancel
+			ps.setNull(23, Types.VARCHAR);                           // landline_phone
+			ps.setInt(24, 1);                                        // is_personal_vertical
+			ps.setNull(25, Types.INTEGER);                           // office_id// office_id = NULL
 
 			return ps;
 		},  keyHolder);
 
 		Number key = keyHolder.getKey();
 
-		if (key != null) {
+		if (key == null) {
 			throw new IllegalArgumentException("Не удалось получить сгенерированный ID");
 		}
 
 		long accountId = key.longValue();
 
 		return accountId;
-	}
-
-	public void insertRootDirection(long accountId){
-		jdbcTemplate.update(INSERT_ACCOUNT,accountId, 1);
-
 	}
 
 }

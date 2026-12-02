@@ -54,7 +54,6 @@ public class AccountApiClient extends BaseApiClient {
 		String username = jsonPath.getString("data.username");
 		String password = jsonPath.getString("data.password");
 
-
 		return new AccountCredentials(username,password);
 	}
 
