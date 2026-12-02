@@ -1,6 +1,10 @@
 package crm.preset.role;
 
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@Getter
+@RequiredArgsConstructor
 public enum Role {
 
 	DBA("[1,2,4,6,7]","[1,2,3,4,5,6,7,8,9,10,11,12,13]",1,"","#000000",false),
@@ -18,38 +22,5 @@ public enum Role {
 	private final String color;
 
 	private final boolean isChief;
-
-	public String getDirectionJson() {
-		return directionJson;
-	}
-
-	public String getObjectType() {
-		return objectType;
-	}
-
-	public int getPermissionId() {
-		return permissionId;
-	}
-
-	public String getOfficeId() {
-		return officeId;
-	}
-
-	public String getColor() {
-		return color;
-	}
-
-	public boolean isChief() {
-		return isChief;
-	}
-
-	Role(String directionJson,String objectType,int permissionId,String officeId,String color,boolean isChief) {
-		this.directionJson = directionJson;
-		this.objectType = objectType;
-		this.permissionId = permissionId;
-		this.officeId = officeId;
-		this.color = color;
-		this.isChief = isChief;
-	}
 
 }

@@ -1,9 +1,11 @@
 package crm.preset.api.account;
 
+import crm.preset.api.account.dto.AccountCredentials;
 import crm.preset.api.account.dto.RequestBody;
 
 import crm.preset.base.BaseApiClient;
-import io.restassured.RestAssured;
+import io.restassured.path.json.JsonPath;
+import io.restassured.response.Response;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
@@ -11,32 +13,49 @@ import static org.hamcrest.Matchers.notNullValue;
 
 public class AccountApiClient extends BaseApiClient {
 
+	public long createAccount(String token,RequestBody body) {
 
-    public long createAccount(String token, RequestBody body) {
+		if (body == null) {
+			throw new IllegalArgumentException("body не должен быть null");
+		}
 
-        if (token == null || token.isBlank()) {
-            throw new IllegalArgumentException("token не должен быть null");
-        }
+		long id = authSpec(token)
+				.body(body)
+				.when()
+				.post("/set/account")
+				.then()
+				.statusCode(200)
+				.body("code",equalTo(1))
+				.body("id",notNullValue())
+				.extract()
+				.jsonPath()
+				.getLong("id");
 
-        if (body == null) {
-            throw new IllegalArgumentException("body не должен быть null");
-        }
+		if (id <= 0) {
+			throw new IllegalArgumentException("id созданного аккаунта должен быть больше 0, получено " + id);
+		}
 
-        long id = RestAssured.given()
-                .spec(baseSpec())
-                .body(body)
-                .auth().oauth2(token)
-                .when()
-                .post("/set/account")
-                .then()
-                .statusCode(200)
-                .body("code", equalTo(1))
-                .body("id", notNullValue())
-                .extract()
-                .jsonPath()
-                .getLong("id");
+		return id;
+	}
 
-        return id;
-    }
+	public AccountCredentials getAccount(long id,String token) {
+
+		Response response = authSpec(token)
+				.when()
+				.get("/get/form/account/" + id)
+				.then()
+				.statusCode(200)
+				.body("code",equalTo(1))
+				.extract()
+				.response();
+
+		JsonPath jsonPath = response.jsonPath();
+
+		String username = jsonPath.getString("data.username");
+		String password = jsonPath.getString("data.password");
+
+
+		return new AccountCredentials(username,password);
+	}
 
 }

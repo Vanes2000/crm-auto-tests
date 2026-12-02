@@ -1,9 +1,10 @@
 package crm.preset.base;
 
-import io.restassured.RestAssured;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
+
+import static io.restassured.RestAssured.given;
 
 public class BaseApiClient {
 
@@ -23,7 +24,15 @@ public class BaseApiClient {
 				.build();
 	}
 
-	protected RestAssured restAssured(){ return new RestAssured();}
+	protected RequestSpecification authSpec(String token) {
 
+		if (token == null || token.isBlank()) {
+			throw new IllegalArgumentException("token не должен быть null");
+		}
+
+		return given()
+				.spec(baseSpec())
+				.auth().oauth2(token);
+	}
 
 }
