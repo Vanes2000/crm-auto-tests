@@ -26,7 +26,7 @@ public class DbConfig {
 
 			if (input == null) {
 				throw new IllegalStateException(
-						"db.properties not found in classpath"
+						"db.properties не найден в classpath"
 				);
 			}
 
@@ -34,7 +34,7 @@ public class DbConfig {
 
 		} catch (IOException e) {
 			throw new IllegalStateException(
-					"Failed to load db.properties", e
+					"Не удалось загрузить db.properties", e
 			);
 		}
 
@@ -80,7 +80,7 @@ public class DbConfig {
 
 		if (value == null || value.isBlank()) {
 			throw new IllegalStateException(
-					"Required property is missing or blank: " + key
+					"Обязательное свойство отсутствует или не заполнено: " + key
 			);
 		}
 
