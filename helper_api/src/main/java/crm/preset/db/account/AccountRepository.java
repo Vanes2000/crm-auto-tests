@@ -29,6 +29,12 @@ public class AccountRepository {
 		}
 	}
 
+	private static void validateNotBlank(String value) {
+		if(value == null ||value.isBlank()){
+			throw new IllegalArgumentException("root не должен быть пустым или null");
+		}
+	}
+
 	private static final String INSERT_ACCOUNT = "INSERT INTO sys_account (" +
 			"username,name,fio," +
 			"password,birthday,email," +
@@ -59,8 +65,27 @@ public class AccountRepository {
 	private static final String DELETE_DIRECTIONS = "DELETE FROM account_directions WHERE account_id = ?;";
 	private static final String DELETE_TYPES = "DELETE FROM account_types WHERE account_id = ?;";
 
+	public long createRoot(String username, String password, String fio, String name) {
+		validateNotBlank(username);
+		validateNotBlank(password);
+		validateNotBlank(fio);
+		validateNotBlank(name);
 
-	public long insertRoot(String username,String password,String fio,String name) {
+		Long generatedId = transactionTemplate.execute(status -> {
+			long accountId = insertRoot(username, password, fio, name);
+			insertAccountDirections(accountId);
+			insertAccountTypes(accountId);
+			return accountId;
+		});
+
+		if(generatedId == null){
+			throw new IllegalStateException("Транзакция создания root-аккаунта вернула null");
+		}
+
+		return generatedId;
+	}
+
+	private long insertRoot(String username,String password,String fio,String name) {
 		KeyHolder keyHolder = new GeneratedKeyHolder();
 
 		jdbcTemplate.update(connection -> {
@@ -105,7 +130,7 @@ public class AccountRepository {
 		return accountId;
 	}
 
-	public void insertAccountDirections(long accountId) {
+	private void insertAccountDirections(long accountId) {
 
 		validateAccountId(accountId);
 
@@ -125,7 +150,7 @@ public class AccountRepository {
 		});
 	}
 
-	public void insertAccountTypes(long accountId) {
+	private void insertAccountTypes(long accountId) {
 
 		validateAccountId(accountId);
 
@@ -148,10 +173,12 @@ public class AccountRepository {
 	public void cleanup(long accountId) {
 
 		validateAccountId(accountId);
+
+		transactionTemplate.executeWithoutResult(status -> {
 			jdbcTemplate.update(DELETE_TYPES,accountId);
 			jdbcTemplate.update(DELETE_DIRECTIONS,accountId);
 			jdbcTemplate.update(DELETE_ACCOUNT,accountId);
-
+		});
 	}
 
 }

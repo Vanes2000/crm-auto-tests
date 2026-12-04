@@ -2,6 +2,7 @@ package crm.preset.model;
 
 import crm.preset.role.Role;
 
+
 public record AccountPreset(long id,
 							String login,
 							String password,
