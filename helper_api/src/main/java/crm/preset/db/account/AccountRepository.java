@@ -17,11 +17,11 @@ public class AccountRepository {
 
 	private final TransactionTemplate transactionTemplate;
 
-
 	public AccountRepository(JdbcTemplate jdbcTemplate,TransactionTemplate transactionTemplate) {
 		this.jdbcTemplate = Objects.requireNonNull(jdbcTemplate,"jdbcTemplate не должен быть равным null");
 		this.transactionTemplate = transactionTemplate;
 	}
+
 
 	private static void validateAccountId(long accountId) {
 		if (accountId <= 0) {

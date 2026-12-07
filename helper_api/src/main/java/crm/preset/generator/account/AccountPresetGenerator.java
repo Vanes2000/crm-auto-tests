@@ -1,69 +1,50 @@
 package crm.preset.generator.account;
 
 import crm.preset.api.account.AccountApiClient;
+import crm.preset.api.account.dto.AccountCredentials;
+import crm.preset.api.account.dto.RequestBody;
+import crm.preset.api.account.dto.RequestBodyFactory;
 import crm.preset.model.AccountContext;
 import crm.preset.model.AccountPreset;
 import crm.preset.registry.PresetRegistry;
 import crm.preset.role.Role;
-import net.datafaker.Faker;
 
-import java.time.LocalDate;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.Objects;
+
 
 public class AccountPresetGenerator {
 
-	private static final ThreadLocal<Faker> FAKER = ThreadLocal.withInitial(() -> new Faker(new Locale("ru")));
-
-	private static final AtomicLong COUNTER = new AtomicLong(0);
-
-	private final AccountApiClient api;
+	private final AccountApiClient accountApiClient;
 	private final PresetRegistry registry;
+	private final RequestBodyFactory requestBodyFactory;
 
-	public AccountPresetGenerator(AccountApiClient api, PresetRegistry registry) {
-
-		this.api = api;
-		this.registry = registry;
+	public AccountPresetGenerator(AccountApiClient api,PresetRegistry registry,RequestBodyFactory bodyFactory) {
+		this.accountApiClient = Objects.requireNonNull(api,"api не должен быть null");
+		this.registry = Objects.requireNonNull(registry,"registry не должен быть null");
+		this.requestBodyFactory = Objects.requireNonNull(bodyFactory,"bodyFactory не должен быть null");
 	}
 
-	private static Faker faker() {
-		return FAKER.get();
-	}
+	public AccountPreset generate(Role role,AccountContext context) {
 
-	private void validateNotNull(String value){
-		if(value == null){
-			throw new IllegalArgumentException("Не должен быть null");
+		if (role == null) {
+			throw new IllegalArgumentException("role must not be null");
+		}
+		if (context == null) {
+			throw new IllegalArgumentException("context must not be null");
 		}
 
+		RequestBody body = requestBodyFactory.create(role,context);
+
+		long id = accountApiClient.createAccount(context.token(),body);
+
+		AccountCredentials credentials = accountApiClient.getAccount(id,context.token());
+
+		AccountPreset preset = new AccountPreset(id,credentials.username(),credentials.password(),role,context);
+
+		registry.register(preset);
+
+
+		return preset;
 	}
 
-	public AccountPreset generate(Role role, AccountContext context){
-
-		String uniqueSuffix = UUID.randomUUID().toString().substring(0, 8);
-
-		validateNotNull(String.valueOf(role));
-		validateNotNull(String.valueOf(context));
-
-		String suffix = "_" + UUID.randomUUID();
-
-
-		String fio = faker().name().nameWithMiddle() + suffix;
-		String name = faker().name().lastName() + suffix;
-		String username = faker().credentials().username() + suffix;
-		String password = faker().credentials().password(8, 20, true, true, true) + suffix;
-		String email = "test" + uniqueSuffix + "@mail.ru";
-		String telefon = faker().numerify("+79#########");
-		LocalDate birthday = faker().timeAndDate().birthday(18, 65);
-
-		Role.DBA.getObjectType();
-		Role.DBA.isChief();
-		Role.DBA.getColor();
-		Role.DBA.getDirectionJson();
-		Role.DBA.getOfficeId();
-		Role.DBA.getPermissionId();
-		long chiefId = context.id();
-
-
-	}
 }
