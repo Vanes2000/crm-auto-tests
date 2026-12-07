@@ -22,7 +22,6 @@ public class AccountRepository {
 		this.transactionTemplate = transactionTemplate;
 	}
 
-
 	private static void validateAccountId(long accountId) {
 		if (accountId <= 0) {
 			throw new IllegalArgumentException("accountId должен быть больше 0, получено: " + accountId);

@@ -16,47 +16,67 @@ import java.util.UUID;
 
 public class PresetLifecycle {
 
-	private final DbConfig dbConfig = new DbConfig();
-	private final AccountRepository accountRepository = new AccountRepository(dbConfig.jdbcTemplate(),dbConfig.transactionTemplate());
-	private final AuthApiClient authApiClient = new AuthApiClient();
-	private final PresetRegistry registry = new PresetRegistry();
+    private final DbConfig dbConfig = new DbConfig();
+    private final AccountRepository accountRepository = new AccountRepository(dbConfig.jdbcTemplate(), dbConfig.transactionTemplate());
+    private final AuthApiClient authApiClient = new AuthApiClient();
+    private final PresetRegistry registry = new PresetRegistry();
 
-	@BeforeSuite
-	public void initRoot(ITestContext ctx) {
+    @BeforeSuite
+    public void initRoot(ITestContext ctx) {
 
-		final Faker faker = new Faker(new Locale("ru"));
+        final Faker faker = new Faker(new Locale("ru"));
 
-		String username = "root_" + UUID.randomUUID().toString().substring(0,8);
-		String password = "root_" + UUID.randomUUID().toString().substring(0,8);
-		String fio = faker.name().fullName();
-		String name = faker.name().firstName();
+        String username = "root_" + UUID.randomUUID().toString().substring(0, 8);
+        String password = "root_" + UUID.randomUUID().toString().substring(0, 8);
+        String fio = faker.name().fullName();
+        String name = faker.name().firstName();
 
-		long rootId = accountRepository.createRoot(username,password,fio,name);
+        long rootId = accountRepository.createRoot(username, password, fio, name);
 
-		String rootToken = authApiClient.signIn(rootId,username,password);
+        String rootToken = authApiClient.signIn(rootId, username, password);
 
-		AccountContext rootContext = AccountContext.root(rootId,rootToken);
+        AccountContext rootContext = AccountContext.root(rootId, rootToken);
 
-		registry.setRootContext(rootContext);
-		ctx.setAttribute("presetRegistry",registry);
-		ctx.setAttribute("rootId",rootId);
-	}
+        registry.setRootContext(rootContext);
+        ctx.setAttribute("presetRegistry", registry);
+        ctx.setAttribute("rootId", rootId);
+        ctx.setAttribute("accountRepository", accountRepository);
+    }
 
-	@AfterSuite(alwaysRun = true)
-	public void cleanUp(ITestContext ctx){
-		Set<Long> ids = registry.getAllPresetIds();
+    @AfterSuite(alwaysRun = true) // alwaysRun гарантирует запуск очистки, даже если тесты упали
+    public void cleanUp(ITestContext ctx) {
+        try {
+            Set<Long> ids = registry.getAllPresetIds();
+            if (ids != null && !ids.isEmpty()) {
+                System.out.println("Начинаем очистку пресетов. Всего ID: " + ids.size());
+                for (Long id : ids) {
+                    try {
+                        accountRepository.cleanup(id);
+                        System.out.println("Успешно удалён preset id=" + id);
+                    } catch (Exception e) {
+                        System.err.println("Ошибка при удалении preset id=" + id + ": " + e.getMessage());
+                    }
+                }
+            }
 
-		if(ids != null && ids.isEmpty()){
-			System.out.println("Начинаем очистку пресетов. Всего ID: " + ids.size());
-			for (Long id : ids) {
-				try {
-					accountRepository.cleanup(id);
-					System.out.println("Успешно удалён preset id=" + id);
-				}
-				catch (Exception e) {}
-			}
-		}
-
-	}
+            Object rootIdAttr = ctx.getAttribute("rootId");
+            if (rootIdAttr != null) {
+                long rootId = (long) rootIdAttr;
+                try {
+                    accountRepository.cleanup(rootId);
+                    System.out.println("Успешно удалён rootId=" + rootId);
+                } catch (Exception e) {
+                    System.err.println("Ошибка при удалении rootId=" + rootId + ": " + e.getMessage());
+                }
+            }
+        } finally {
+            try {
+                dbConfig.close();
+                System.out.println("Пул соединений DbConfig закрыт.");
+            } catch (Exception e) {
+                System.err.println("Ошибка при закрытии DbConfig: " + e.getMessage());
+            }
+        }
+    }
 
 }
