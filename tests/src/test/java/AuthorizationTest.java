@@ -1,5 +1,3 @@
-package tests;
-
 import crm.crm.adapters.pages.AuthorizationPage;
 import crm.crm.checks.UrlChecks;
 import io.qameta.allure.Description;

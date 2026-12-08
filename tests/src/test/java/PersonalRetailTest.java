@@ -1,9 +1,7 @@
-package tests;
-
 import crm.crm.adapters.pages.color.ColorPage;
 import crm.crm.adapters.pages.notifications.NotificationPage;
 import crm.crm.checks.UrlChecks;
-import tests.precondition.PreconditionTestPersonal;
+import precondition.PreconditionTestPersonal;
 import crm.crm.utils.DocumentType;
 import crm.crm.utils.TestFile;
 import crm.crm.utils.TypeCitizenship;

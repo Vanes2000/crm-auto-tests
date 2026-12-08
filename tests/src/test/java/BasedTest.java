@@ -1,12 +1,10 @@
-package tests;
-
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.WebDriverRunner;
 import crm.crm.adapters.pages.PersonalPage;
 import crm.crm.adapters.pages.notifications.CheckNotification;
 import crm.preset.lifecycle.PresetLifecycle;
-import tests.precondition.PreconditionTestPersonal;
+import precondition.PreconditionTestPersonal;
 import crm.preset.lifecycle.PresetTestListener;
 import crm.crm.utils.LoginHelper;
 import org.openqa.selenium.Keys;

@@ -1,4 +1,4 @@
-package tests.precondition;
+package precondition;
 
 import com.codeborne.selenide.Selenide;
 import crm.crm.adapters.pages.PersonalPage;
