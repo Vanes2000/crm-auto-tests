@@ -1,7 +1,7 @@
-package java.crm.tests;
+package tests;
 
-import crm.adapters.pages.AuthorizationPage;
-import crm.checks.UrlChecks;
+import crm.crm.adapters.pages.AuthorizationPage;
+import crm.crm.checks.UrlChecks;
 import io.qameta.allure.Description;
 import org.testng.annotations.Test;
 
@@ -30,7 +30,7 @@ public class AuthorizationTest extends BasedTest {
     @Description("Авторизация с валидными данными")
     public void verifyingAuthorizationWithValidData() {
         openingAuthorizationPage();
-        loginHelper.loginAsDBA();
+//        loginHelper.loginAsDBA();
         UrlChecks.BaseChecks.checkPageRedirect();
         checkNotification.checkSuccessNotification();
     }

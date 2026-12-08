@@ -1,4 +1,4 @@
-package crm.adapters.pages.notifications;
+package crm.crm.adapters.pages.notifications;
 
 import com.codeborne.selenide.SelenideElement;
 

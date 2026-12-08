@@ -1,4 +1,4 @@
-package crm.adapters.pages.color;
+package crm.crm.adapters.pages.color;
 
 public class ColorPage {
 

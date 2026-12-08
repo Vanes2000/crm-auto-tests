@@ -1,12 +1,12 @@
-package crm.tests;
+package tests;
 
-import crm.adapters.pages.color.ColorPage;
-import crm.adapters.pages.notifications.NotificationPage;
-import crm.checks.UrlChecks;
-import crm.tests.precondition.PreconditionTestPersonal;
-import crm.utils.DocumentType;
-import crm.utils.TestFile;
-import crm.utils.TypeCitizenship;
+import crm.crm.adapters.pages.color.ColorPage;
+import crm.crm.adapters.pages.notifications.NotificationPage;
+import crm.crm.checks.UrlChecks;
+import tests.precondition.PreconditionTestPersonal;
+import crm.crm.utils.DocumentType;
+import crm.crm.utils.TestFile;
+import crm.crm.utils.TypeCitizenship;
 import io.qameta.allure.Description;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;

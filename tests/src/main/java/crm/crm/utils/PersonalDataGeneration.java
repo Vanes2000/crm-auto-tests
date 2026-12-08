@@ -1,4 +1,4 @@
-package crm.utils;
+package crm.crm.utils;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;

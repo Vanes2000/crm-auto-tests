@@ -1,7 +1,7 @@
-package crm.utils;
+package crm.crm.utils;
 
 import com.codeborne.selenide.SelenideElement;
-import crm.adapters.pages.PersonalPage;
+import crm.crm.adapters.pages.PersonalPage;
 
 public enum TypeCitizenship {
 

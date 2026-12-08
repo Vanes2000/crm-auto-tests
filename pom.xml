@@ -137,12 +137,12 @@
             <version>1.18.34</version>
             <scope>provided</scope>
         </dependency>
-        <dependency>
-            <groupId>crm</groupId>
-            <artifactId>helper_api</artifactId>
-            <version>1.0.0</version>
-            <scope>compile</scope>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>crm</groupId>-->
+<!--            <artifactId>helper_api</artifactId>-->
+<!--            <version>1.0.0</version>-->
+<!--            <scope>compile</scope>-->
+<!--        </dependency>-->
 
     </dependencies>
 
@@ -186,5 +186,6 @@
 
     <modules>
         <module>helper_api</module>
+        <module>tests</module>
     </modules>
 </project>

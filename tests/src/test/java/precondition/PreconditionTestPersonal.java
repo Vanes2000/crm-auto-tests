@@ -1,16 +1,16 @@
-package crm.tests.precondition;
+package tests.precondition;
 
 import com.codeborne.selenide.Selenide;
-import crm.adapters.pages.PersonalPage;
-import crm.checks.UrlChecks;
-import crm.utils.DocumentType;
-import crm.utils.PersonalDataGeneration;
-import crm.utils.TestFile;
-import crm.utils.TypeCitizenship;
+import crm.crm.adapters.pages.PersonalPage;
+import crm.crm.checks.UrlChecks;
+import crm.crm.utils.DocumentType;
+import crm.crm.utils.PersonalDataGeneration;
+import crm.crm.utils.TestFile;
+import crm.crm.utils.TypeCitizenship;
 import io.qameta.allure.Description;
 
 import static com.codeborne.selenide.Condition.*;
-import static crm.utils.PersonalDataGeneration.generateRandomBirthDate;
+import static crm.crm.utils.PersonalDataGeneration.generateRandomBirthDate;
 
 public class PreconditionTestPersonal {
 
