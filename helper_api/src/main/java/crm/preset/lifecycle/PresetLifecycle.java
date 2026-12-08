@@ -72,7 +72,7 @@ public class PresetLifecycle {
         } finally {
             try {
                 dbConfig.close();
-                System.out.println("Пул соединений DbConfig закрыт.");
+                System.out.println("Пул соединений DbConfig закрыт");
             } catch (Exception e) {
                 System.err.println("Ошибка при закрытии DbConfig: " + e.getMessage());
             }

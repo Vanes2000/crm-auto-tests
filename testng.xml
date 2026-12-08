@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="crm-suite">
+    <listeners>
+        <listener class-name="crm.preset.lifecycle.PresetTestListener"/>
+    </listeners>
+    <test name="MainTests">
+        <classes>
+            <class name="crm.preset.lifecycle.PresetLifecycle"/>
+
+        </classes>
+    </test>
+
+</suite>
+

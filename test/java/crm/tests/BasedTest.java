@@ -16,6 +16,7 @@ import org.testng.annotations.BeforeTest;
 
 import static com.codeborne.selenide.Selenide.open;
 
+@Listeners(PresetTestListener.class)
 public class BasedTest {
 
     CheckNotification checkNotification = new CheckNotification();
