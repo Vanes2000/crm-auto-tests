@@ -3,7 +3,7 @@ package crm.precondition;
 import com.codeborne.selenide.Selenide;
 import crm.adapters.pages.PersonalPage;
 import crm.checks.UrlChecks;
-import crm.crm.utils.DocumentType;
+import crm.utils.DocumentType;
 import crm.utils.PersonalDataGeneration;
 import crm.utils.TestFile;
 import crm.utils.TypeCitizenship;

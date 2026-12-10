@@ -1,10 +1,10 @@
 package crm.tests;
 
-import crm.crm.checks.UrlChecks;
+import crm.checks.UrlChecks;
 import crm.precondition.PreconditionTestPersonal;
-import crm.crm.utils.DocumentType;
-import crm.crm.utils.TestFile;
-import crm.crm.utils.TypeCitizenship;
+import crm.utils.DocumentType;
+import crm.utils.TestFile;
+import crm.utils.TypeCitizenship;
 import io.qameta.allure.Description;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
