@@ -1,12 +1,14 @@
+package crm.tests;
+
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.WebDriverRunner;
-import crm.crm.adapters.pages.PersonalPage;
-import crm.crm.adapters.pages.notifications.CheckNotification;
+import crm.adapters.pages.PersonalPage;
+import crm.adapters.pages.notifications.CheckNotification;
 import crm.preset.lifecycle.PresetLifecycle;
-import precondition.PreconditionTestPersonal;
+import crm.precondition.PreconditionTestPersonal;
 import crm.preset.lifecycle.PresetTestListener;
-import crm.crm.utils.LoginHelper;
+import crm.utils.LoginHelper;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.interactions.Actions;
 import org.testng.annotations.*;
@@ -18,7 +20,7 @@ public class BasedTest {
 
     PresetLifecycle presetLifecycle = new PresetLifecycle();
 
-    LoginHelper.Ui loginHelper = new LoginHelper.Ui ();
+    protected LoginHelper loginHelper;
 
     CheckNotification checkNotification = new CheckNotification();
     PreconditionTestPersonal preconditions = new PreconditionTestPersonal();

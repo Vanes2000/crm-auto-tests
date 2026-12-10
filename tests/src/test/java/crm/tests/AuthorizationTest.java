@@ -1,5 +1,7 @@
-import crm.crm.adapters.pages.AuthorizationPage;
-import crm.crm.checks.UrlChecks;
+package crm.tests;
+
+import crm.adapters.pages.AuthorizationPage;
+import crm.checks.UrlChecks;
 import io.qameta.allure.Description;
 import org.testng.annotations.Test;
 

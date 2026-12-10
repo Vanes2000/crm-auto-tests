@@ -1,5 +1,7 @@
+package crm.tests;
+
 import crm.crm.checks.UrlChecks;
-import precondition.PreconditionTestPersonal;
+import crm.precondition.PreconditionTestPersonal;
 import crm.crm.utils.DocumentType;
 import crm.crm.utils.TestFile;
 import crm.crm.utils.TypeCitizenship;

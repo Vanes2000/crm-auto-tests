@@ -1,4 +1,4 @@
-package crm.crm.adapters.pages;
+package crm.adapters.pages;
 
 import com.codeborne.selenide.SelenideElement;
 

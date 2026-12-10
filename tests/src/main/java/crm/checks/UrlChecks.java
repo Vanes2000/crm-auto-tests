@@ -1,4 +1,4 @@
-package crm.crm.checks;
+package crm.checks;
 
 import static com.codeborne.selenide.Selenide.webdriver;
 import static com.codeborne.selenide.WebDriverConditions.urlContaining;

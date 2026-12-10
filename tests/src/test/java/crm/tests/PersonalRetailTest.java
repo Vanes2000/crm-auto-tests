@@ -1,7 +1,9 @@
+package crm.tests;
+
 import crm.crm.adapters.pages.color.ColorPage;
 import crm.crm.adapters.pages.notifications.NotificationPage;
 import crm.crm.checks.UrlChecks;
-import precondition.PreconditionTestPersonal;
+import crm.precondition.PreconditionTestPersonal;
 import crm.crm.utils.DocumentType;
 import crm.crm.utils.TestFile;
 import crm.crm.utils.TypeCitizenship;
@@ -17,7 +19,7 @@ public class PersonalRetailTest extends BasedTest {
 
     @BeforeClass
     public void openAuth() {
-        loginHelper.loginAsManagerRetail1();
+        loginHelper.loginAsManagerRetail();
         UrlChecks.BaseChecks.checkPageRedirect();
         PreconditionTestPersonal.openStaffAdditionForm();
     }

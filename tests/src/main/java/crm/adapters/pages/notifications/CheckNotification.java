@@ -1,4 +1,4 @@
-package crm.crm.adapters.pages.notifications;
+package crm.adapters.pages.notifications;
 
 import java.time.Duration;
 
@@ -7,7 +7,7 @@ import static com.codeborne.selenide.Condition.*;
 public class CheckNotification {
 
     public void checkSaveNotification() {
-        NotificationPage.notification
+       NotificationPage.notification
                 .shouldBe(visible, Duration.ofSeconds(5))
                 .shouldHave(exactText("Сохранено"))
                 .shouldBe(disappear, Duration.ofSeconds(10));

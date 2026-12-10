@@ -1,4 +1,4 @@
-package crm.crm.utils;
+package crm.utils;
 
 public enum TestFile {
 

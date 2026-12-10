@@ -7,8 +7,7 @@
     <test name="MainTests">
         <classes>
             <class name="crm.preset.lifecycle.PresetLifecycle"/>
-            <class name="crm.preset.lifecycle.PresetLifecycle"/>
+            <class name="crm.tests.PersonalRetailTest"/>
         </classes>
     </test>
-
 </suite>
