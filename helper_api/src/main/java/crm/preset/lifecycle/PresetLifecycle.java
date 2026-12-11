@@ -24,6 +24,9 @@ public class PresetLifecycle {
     @BeforeSuite
     public void initRoot(ITestContext ctx) {
 
+        try {
+
+        System.out.println("Before START");
         final Faker faker = new Faker(new Locale("ru"));
 
         String username = "root_" + UUID.randomUUID().toString().substring(0, 8);
@@ -32,18 +35,34 @@ public class PresetLifecycle {
         String name = faker.name().firstName();
 
         long rootId = accountRepository.createRoot(username, password, fio, name);
+        System.out.println("Root created");
 
         String rootToken = authApiClient.signIn(rootId, username, password);
 
+        System.out.println("Root token created");
+
         AccountContext rootContext = AccountContext.root(rootId, rootToken);
 
+        System.out.println("Context created");
+
+
         registry.setRootContext(rootContext);
+
+        System.out.println("Root context set in registry");
+
         ctx.setAttribute("presetRegistry", registry);
+        System.out.println("Registry set in ctx: " + (ctx.getAttribute("presetRegistry") != null));
         ctx.setAttribute("rootId", rootId);
         ctx.setAttribute("accountRepository", accountRepository);
+        } catch (Exception e) {
+            System.err.println("initRoot failed: " + e.getMessage());
+            e.printStackTrace();
+            throw e;
+        }
+
     }
 
-    @AfterSuite(alwaysRun = true) // alwaysRun гарантирует запуск очистки, даже если тесты упали
+    @AfterSuite(alwaysRun = true)
     public void cleanUp(ITestContext ctx) {
         try {
             Set<Long> ids = registry.getAllPresetIds();

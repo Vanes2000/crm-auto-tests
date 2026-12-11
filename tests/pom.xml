@@ -35,6 +35,9 @@
                     <suiteXmlFiles>
                         <suiteXmlFile>${project.basedir}/testng.xml</suiteXmlFile>
                     </suiteXmlFiles>
+                    <systemPropertyVariables>
+                        <api.base_url>https://crm-4.api.stand.personal-crm.ru</api.base_url>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
         </plugins>

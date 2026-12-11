@@ -128,18 +128,23 @@ public class PreconditionTestPersonal {
     public void addDocument(DocumentType type, TestFile file) {
         openDocumentForm();
         UrlChecks.PersonalCreationChecks.checkingAddDocumentForm();
-        employeeDocumentsForm.divClickable.shouldBe(exist).uploadFromClasspath(file.getPathFile());
+        System.out.println(getClass().getClassLoader().getResource("tests/src/test/resources/TestFile"));
+        employeeDocumentsForm.divClickable.shouldBe(exist).uploadFromClasspath(file.getFileName());
         clickSelectDocument();
         type.getElement().shouldBe(exist, visible).click();
         clickSaveDocument();
     }
 
     @Description("Добавление двух файлов в дроп зону")
-    public void uploadTwoFiles( DocumentType type, TestFile file , TestFile jpg1 ) {
+    public void uploadTwoFiles( DocumentType type, TestFile file ) {
         openDocumentForm();
         UrlChecks.PersonalCreationChecks.checkingAddDocumentForm();
-        employeeDocumentsForm.divClickable.shouldBe(exist).uploadFromClasspath(file.getPathFile());
-        employeeDocumentsForm.divClickable.shouldBe(exist).uploadFromClasspath(file.getPathFile());
+
+        if(file == null){
+            throw new IllegalArgumentException("Файл не найден получено ");
+        }
+
+        employeeDocumentsForm.divClickable.shouldBe(exist).uploadFromClasspath(file.getFileName());
         clickSelectDocument();
         type.getElement().shouldBe(exist, visible).click();
         clickSaveDocument();

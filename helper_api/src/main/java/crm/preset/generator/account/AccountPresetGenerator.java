@@ -35,7 +35,13 @@ public class AccountPresetGenerator {
 
 		RequestBody body = requestBodyFactory.create(role,context);
 
+		System.out.println("=== Request body ===");
+		System.out.println(body);
+
 		long id = accountApiClient.createAccount(context.token(),body);
+
+		System.out.println("=== Create account ===");
+		System.out.println(id);
 
 		AccountCredentials credentials = accountApiClient.getAccount(id,context.token());
 

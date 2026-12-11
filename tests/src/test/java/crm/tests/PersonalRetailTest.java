@@ -33,7 +33,7 @@ public class PersonalRetailTest extends BasedTest {
         preconditions.SavingDataAfterInput();
         checkNotification.checkSaveNotification();
         preconditions.verifyFirstStageTransition();
-        preconditions.addDocument(DocumentType.PASSPORT, TestFile.JPG);
+        preconditions.addDocument(DocumentType.PASSPORT, TestFile.JPG1);
         checkNotification.checkSaveNotification();
         UrlChecks.PersonalCreationChecks.checkPageAddPersonalForm();
         employeeDocumentsForm.spanContent.shouldBe(exist, visible).click();
@@ -187,7 +187,7 @@ public class PersonalRetailTest extends BasedTest {
         preconditions.SavingDataAfterInput();
         checkNotification.checkSaveNotification();
         preconditions.verifyFirstStageTransition();
-        preconditions.uploadTwoFiles(DocumentType.PASSPORT, TestFile.JPG, TestFile.JPG1);
+        preconditions.uploadTwoFiles(DocumentType.PASSPORT, TestFile.JPG);
         checkNotification.checkFileLimitErrorMessage();
 
     }

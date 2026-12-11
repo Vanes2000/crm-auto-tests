@@ -8,13 +8,14 @@ public class PersonalPage {
 
     public static class MainPage {
 
-        public static SelenideElement buttonHeaderHover = $x("//button[@class='v-expansion-panel-header v-sidebar-container-link v-sidebar-container-link__default-height v-sidebar-container-link__hover nav-button_Основные таблицы']");
+        public static SelenideElement buttonHeaderHover = $x("//div[@data-v-9d5d4648]//div[@class=\"v-expansion-panel-header__icon\"]");
 
         public static SelenideElement linkNoneRouter = $x("//a[@href='/./personal']");
 
         public static SelenideElement buttonOutlinedTheme = $x("//button[contains(@name, 'персонал')]");
 
         public static SelenideElement pText = $x("//p[@class='text-h4 mb-3']");
+
 
     }
 

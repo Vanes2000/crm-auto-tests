@@ -1,24 +1,26 @@
 package crm.utils;
 
+import lombok.Getter;
+
+@Getter
 public enum TestFile {
 
-    JPG("TestFile/file.jpg"),
-    JPG1("TestFile/file2.jpg"),
-    TXT("TestFile/file.txt"),
-    PDF("TestFile/file.pdf"),
-    XLSX("TestFile/file.xlsx"),
-    XLS("TestFile/file.xls"),
-    DOCX("TestFile/file.docx"),
-    DOC("TestFile/file.doc"),
-    CSV("TestFile/file.csv");
+    JPG("file.jpg"),
+    JPG1("file2.jpg"),
+    TXT("file.txt"),
+    PDF("file.pdf"),
+    XLSX("file.xlsx"),
+    XLS("file.xls"),
+    DOCX("file.docx"),
+    DOC("file.doc"),
+    CSV("file.csv");
 
-    private final String pathFile;
+    private final String fileName;
 
-    TestFile(String pathFile) {
-        this.pathFile = pathFile;
+    private static final String BASE_URL = "TestFile/";
+
+    TestFile(String fileName) {
+        this.fileName = BASE_URL + fileName;
     }
 
-    public String getPathFile() {
-        return pathFile;
-    }
 }

@@ -2,6 +2,7 @@ package crm.preset.api.account.dto;
 
 import crm.preset.model.AccountContext;
 import crm.preset.role.Role;
+import net.bytebuddy.asm.Advice;
 import net.datafaker.Faker;
 
 import java.util.Locale;
@@ -10,6 +11,7 @@ import java.util.UUID;
 public class RequestBodyFactory {
 
 	private final Faker faker = new Faker(new Locale("ru"));
+	private final Faker enFaker = new Faker(new Locale("en"));
 
 	public RequestBody create(Role role,AccountContext context) {
 
@@ -25,9 +27,9 @@ public class RequestBodyFactory {
 		RequestBody body = RequestBody.builder()
 				.fio(faker.name().nameWithMiddle())
 				.name(faker.name().lastName())
-				.username(faker.credentials().username() + suffix)
+				.username(enFaker.credentials().username() + suffix)
 				.password(faker.credentials().password(8,16,true,true,true))
-				.email("test@mail.ru")
+				.email("test_" + suffix.substring(1) + "@mail.ru")
 				.telefon(faker.numerify("89#########"))
 				.birthday(faker.timeAndDate().birthday(18,65).toString())
 				.directionJson(role.getDirectionJson())
