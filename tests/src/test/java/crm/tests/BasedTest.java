@@ -23,8 +23,6 @@ import static com.codeborne.selenide.Selenide.open;
 @Listeners(PresetTestListener.class)
 public class BasedTest {
 
-	PresetLifecycle presetLifecycle = new PresetLifecycle();
-
 	protected LoginHelper loginHelper;
 
 	CheckNotification checkNotification = new CheckNotification();

@@ -18,6 +18,7 @@ public class DbConfig {
 	private final TransactionTemplate transactionTemplate;
 
 	public DbConfig() {
+
 		Properties props = new Properties();
 
 		try (InputStream input = getClass()
