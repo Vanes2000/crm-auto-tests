@@ -24,11 +24,25 @@ public class BaseApiClient {
 				.build();
 	}
 
-	protected RequestSpecification authSpec(String token) {
-
+	private void tokenValidation(String token){
 		if (token == null || token.isBlank()) {
 			throw new IllegalArgumentException("token не должен быть null");
 		}
+	}
+
+
+	protected RequestSpecification authSpec(String token) {
+
+		tokenValidation(token);
+
+		return given()
+				.spec(baseSpec())
+				.auth().oauth2(token);
+	}
+
+	protected  RequestSpecification getPersonalSpec(String token) {
+
+		tokenValidation(token);
 
 		return given()
 				.spec(baseSpec())

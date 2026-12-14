@@ -1,7 +1,12 @@
 package crm.preset.api.account.dto;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.List;
 
+@Getter
+@Setter
 public class RequestGetDataPersonal{
 	private String searchGlobal;
 	private List<Object> searchColumns;
@@ -10,27 +15,4 @@ public class RequestGetDataPersonal{
 	private int currentPage;
 	private List<Object> sorts;
 
-	public String getSearchGlobal(){
-		return searchGlobal;
-	}
-
-	public List<Object> getSearchColumns(){
-		return searchColumns;
-	}
-
-	public int getCountRows(){
-		return countRows;
-	}
-
-	public List<Object> getFilters(){
-		return filters;
-	}
-
-	public int getCurrentPage(){
-		return currentPage;
-	}
-
-	public List<Object> getSorts(){
-		return sorts;
-	}
 }
