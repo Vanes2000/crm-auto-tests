@@ -45,7 +45,6 @@ public class PresetLifecycle {
 
         System.out.println("Context created");
 
-
         registry.setRootContext(rootContext);
 
         System.out.println("Root context set in registry");
