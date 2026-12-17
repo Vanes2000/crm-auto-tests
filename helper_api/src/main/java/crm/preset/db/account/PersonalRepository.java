@@ -34,8 +34,9 @@ public class PersonalRepository {
 
 	private static final String DELETE_PERSONAL = "DELETE FROM personal p WHERE p.id IN (:ids)";
 
+	private static final String DELETE_TASK = "DELETE FROM task tk WHERE tk.from_account_id IN (:accountIds)";
 
-	public void deleteDataPersonal(List<Long> personalIds) {
+	public void deleteDataPersonal(List<Long> personalIds, List<Long> accountIds) {
 
 		if (personalIds == null || personalIds.isEmpty()) {
 			log.info("deleteDataPersonal: personalIds пустой, удаление пропущено");
@@ -43,6 +44,7 @@ public class PersonalRepository {
 		}
 
 		MapSqlParameterSource byIds = new MapSqlParameterSource("ids",personalIds);
+		MapSqlParameterSource byAccountIds = new MapSqlParameterSource("accountIds",accountIds);
 
 		transactionTemplate.executeWithoutResult(status -> {
 			namedJdbc.update(DELETE_DOC_DATA,byIds);
@@ -51,6 +53,8 @@ public class PersonalRepository {
 			namedJdbc.update(DELETE_LOG,byIds);
 			namedJdbc.update(DELETE_DIRECTION,byIds);
 			namedJdbc.update(DELETE_PERSONAL,byIds);
+			namedJdbc.update(DELETE_TASK,byAccountIds);
+
 		});
 	}
 

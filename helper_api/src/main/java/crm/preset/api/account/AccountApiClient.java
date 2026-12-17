@@ -34,22 +34,6 @@ public class AccountApiClient extends BaseApiClient {
 		System.out.println("Content-Type: " + response.contentType());
 		System.out.println("Content-Length: " + response.header("Content-Length"));
 
-//		long id = authSpec(token)
-//				.body(body)
-//				.when()
-//				.post("/set/account")
-//				.then()
-//				.statusCode(200)
-//				.body("code",equalTo(1))
-//				.body("id",notNullValue())
-//				.extract()
-//				.jsonPath()
-//				.getLong("id");
-
-//		System.out.println("=== /set/account: " + response.asString());
-//		System.out.println("Status: " + response.getStatusCode());
-//		System.out.println("Body: " + response.asString());
-
 		long id = response.then()
 				.statusCode(200)
 				.body("code", equalTo(1))

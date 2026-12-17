@@ -7,9 +7,10 @@
     <test name="MainTests">
         <classes>
             <class name="crm.preset.lifecycle.PresetLifecycle"/>
+            <class name="crm.preset.lifecycle.CleanupLifecycle"/>
             <class name="crm.tests.PersonalRetailTest">
                 <methods>
-                        <include name="addUserWithPassportRF"/>
+                    <include name="addUserWithPassportRF"/>
                 </methods>
             </class>
         </classes>
