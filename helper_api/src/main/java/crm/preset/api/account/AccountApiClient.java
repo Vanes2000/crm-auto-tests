@@ -23,7 +23,7 @@ public class AccountApiClient extends BaseApiClient {
 
 		Map<String, Object> wrapped = Map.of("data", body);
 		Response response = authSpec(token)
-				.body(wrapped)   // ← обёртка
+				.body(wrapped)
 				.when()
 				.post("/set/account");
 

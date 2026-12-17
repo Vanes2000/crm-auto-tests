@@ -44,7 +44,6 @@ public class CleanupLifecycle {
 			AuthApiClient authApiClient = new AuthApiClient();
 			PersonalRepository personalRepository = new PersonalRepository(dbConfig.jdbcTemplate(), dbConfig.transactionTemplate());
 			GetPersonal getPersonal = new GetPersonal();
-			AccountApiClient accountApiClient = new AccountApiClient();
 
 			for (Long accountId : registry.getAllPresetIds()) {
 				try {
