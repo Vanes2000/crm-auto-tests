@@ -36,12 +36,16 @@ public class PersonalRepository {
 
 	private static final String DELETE_TASK = "DELETE FROM task tk WHERE tk.from_account_id IN (:accountIds)";
 
+	private void validateParam(List<Long> params, String name){
+		if(params ==null){
+			log.info("deleteDataPersonal: " + name + " пустой, удаление пропущено");
+		}
+	}
+
 	public void deleteDataPersonal(List<Long> personalIds, List<Long> accountIds) {
 
-		if (personalIds == null || personalIds.isEmpty()) {
-			log.info("deleteDataPersonal: personalIds пустой, удаление пропущено");
-			return;
-		}
+		validateParam(personalIds,"personalIds");
+		validateParam(accountIds, "accountIds");
 
 		MapSqlParameterSource byIds = new MapSqlParameterSource("ids",personalIds);
 		MapSqlParameterSource byAccountIds = new MapSqlParameterSource("accountIds",accountIds);
