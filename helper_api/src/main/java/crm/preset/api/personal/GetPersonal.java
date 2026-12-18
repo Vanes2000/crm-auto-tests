@@ -57,6 +57,7 @@ public class GetPersonal extends BaseApiClient {
 				.extract()
 				.response();
 
+		System.out.println(response.getBody().prettyPrint());
 
 		return response.jsonPath();
 	}

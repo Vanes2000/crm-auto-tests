@@ -12,7 +12,7 @@ public class PersonalPage {
 
         public static SelenideElement linkNoneRouter = $x("//a[@href='/./personal']");
 
-        public static SelenideElement buttonOutlinedTheme = $x("//button[contains(@name, 'персонал')]");
+        public static SelenideElement buttonOutlinedTheme = $x("//button[contains(@name, 'btn_Добавить')]");
 
         public static SelenideElement pText = $x("//p[@class='text-h4 mb-3']");
 
@@ -117,7 +117,7 @@ public class PersonalPage {
 
     public static class EmployeeDocumentsForm {
 
-        public SelenideElement buttonAdd = $x("//button[@name='btn_Добавить']");
+        public SelenideElement buttonAdd = $x("//div[@class=\"form-stage\"]//button[@name='btn_Добавить']");
 
         public SelenideElement divSelectSlot = $x("//input[@name=\"form_field_doc_id\"]");
 

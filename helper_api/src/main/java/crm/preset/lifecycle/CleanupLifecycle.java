@@ -55,9 +55,11 @@ public class CleanupLifecycle {
 
 					String token = authApiClient.signIn(accountId, preset.login(), preset.password());
 					List<Long> personalIds = getPersonal.getAllIds(token, new RequestGetDataPersonal());
-					List<Long> accountIds;
+					System.out.println("Получены данные линейщиков " + personalIds);
 					personalRepository.deleteDataPersonal(personalIds, List.of(accountId));
+					System.out.println("Персонал успешно удалён " + personalIds);
 					accountRepository.cleanup(accountId);
+					System.out.println("Аккаунты успешно удалены " + accountId);
 
 				} catch (Exception e) {
 					log.error("Ошибка при очистке пресета accountId={}: {}", accountId, e.getMessage(), e);

@@ -27,13 +27,6 @@ public class AccountApiClient extends BaseApiClient {
 				.when()
 				.post("/set/account");
 
-
-		System.out.println("=== /set/account ===");
-		System.out.println("Status: " + response.statusCode());
-		System.out.println("Body: " + response.asString());
-		System.out.println("Content-Type: " + response.contentType());
-		System.out.println("Content-Length: " + response.header("Content-Length"));
-
 		long id = response.then()
 				.statusCode(200)
 				.body("code", equalTo(1))
