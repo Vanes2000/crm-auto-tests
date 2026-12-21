@@ -1,4 +1,4 @@
-package crm.preset.api.account.dto;
+package crm.preset.api.dto;
 
 public record AccountCredentials(String username, String password) {
 

@@ -1,9 +1,9 @@
 package crm.preset.generator.account;
 
 import crm.preset.api.account.AccountApiClient;
-import crm.preset.api.account.dto.AccountCredentials;
-import crm.preset.api.account.dto.RequestBody;
-import crm.preset.api.account.dto.RequestBodyFactory;
+import crm.preset.api.dto.AccountCredentials;
+import crm.preset.api.dto.RequestBody;
+import crm.preset.api.dto.RequestBodyFactory;
 import crm.preset.model.AccountContext;
 import crm.preset.model.AccountPreset;
 import crm.preset.registry.PresetRegistry;

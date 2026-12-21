@@ -1,15 +1,14 @@
-package crm.preset.api.account.dto;
+package crm.preset.api.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.*;
 
-import java.time.LocalDate;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class RequestBodySchedule{
+public class RequestBodySchedule {
 
 	@JsonProperty("datetime_end")
 	private String datetimeEnd;
@@ -20,10 +19,11 @@ public class RequestBodySchedule{
 	private int statusId;
 
 	@JsonProperty("account_id")
-	private int accountId;
+	private long accountId;
 
-	@JsonProperty("date_taget")
-	private LocalDate dateTarget;
+	@JsonProperty("date_target")
+	private String dateTarget;
+
 	private int hour;
 
 	@JsonProperty("time_start")

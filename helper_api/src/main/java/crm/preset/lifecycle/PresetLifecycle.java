@@ -1,7 +1,7 @@
 package crm.preset.lifecycle;
 
 import crm.preset.api.account.AccountApiClient;
-import crm.preset.api.account.dto.RequestBodyFactory;
+import crm.preset.api.dto.RequestBodyFactory;
 import crm.preset.auth.AuthApiClient;
 import crm.preset.config.DbConfig;
 import crm.preset.db.account.AccountRepository;

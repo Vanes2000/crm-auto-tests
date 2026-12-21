@@ -1,9 +1,7 @@
 package crm.preset.api.schedule;
 
-import crm.preset.api.account.dto.RequestBody;
-import crm.preset.api.account.dto.RequestBodySchedule;
+import crm.preset.api.dto.RequestBodySchedule;
 import crm.preset.base.BaseApiClient;
-import io.restassured.response.Response;
 
 import java.time.LocalDate;
 
@@ -44,7 +42,7 @@ public class CreateSchedule extends BaseApiClient {
 
         RequestBodySchedule body = RequestBodySchedule.builder()
                 .accountId(12)
-                .dateTarget(LocalDate.now())
+                .dateTarget(LocalDate.now().toString())
                 .hour(11)
                 .type("1")
                 .period("2023-03")
@@ -55,13 +53,7 @@ public class CreateSchedule extends BaseApiClient {
                 .datetimeEnd("")
                 .build();
 
-
-
         return body;
-    }
-
-    private void getCurrentDay(){
-
     }
 
 }

@@ -1,7 +1,6 @@
 package crm.preset.lifecycle;
 
-import crm.preset.api.account.AccountApiClient;
-import crm.preset.api.account.dto.RequestGetDataPersonal;
+import crm.preset.api.dto.RequestGetDataPersonal;
 import crm.preset.api.personal.GetPersonal;
 import crm.preset.auth.AuthApiClient;
 import crm.preset.config.DbConfig;

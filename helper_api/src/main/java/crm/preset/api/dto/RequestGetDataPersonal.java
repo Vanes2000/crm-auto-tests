@@ -1,4 +1,4 @@
-package crm.preset.api.account.dto;
+package crm.preset.api.dto;
 
 import lombok.Getter;
 import lombok.Setter;

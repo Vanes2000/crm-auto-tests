@@ -1,7 +1,7 @@
 package crm.preset.api.account;
 
-import crm.preset.api.account.dto.AccountCredentials;
-import crm.preset.api.account.dto.RequestBody;
+import crm.preset.api.dto.AccountCredentials;
+import crm.preset.api.dto.RequestBody;
 
 import crm.preset.base.BaseApiClient;
 import io.restassured.path.json.JsonPath;

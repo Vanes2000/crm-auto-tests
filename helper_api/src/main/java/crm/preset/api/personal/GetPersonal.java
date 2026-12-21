@@ -1,6 +1,6 @@
 package crm.preset.api.personal;
 
-import crm.preset.api.account.dto.RequestGetDataPersonal;
+import crm.preset.api.dto.RequestGetDataPersonal;
 import crm.preset.base.BaseApiClient;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
