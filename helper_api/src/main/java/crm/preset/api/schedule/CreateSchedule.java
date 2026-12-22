@@ -2,46 +2,59 @@ package crm.preset.api.schedule;
 
 import crm.preset.api.dto.RequestBodySchedule;
 import crm.preset.base.BaseApiClient;
+import io.restassured.response.Response;
 
 import java.time.LocalDate;
+import java.util.Map;
+
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.notNullValue;
+
 
 public class CreateSchedule extends BaseApiClient {
 
+    public void createSchedule(String token,long obdId) {
 
-    public void createSchedule(String token) {
+        System.out.println("Create Schedule");
 
-        //Перед тестами надо создать учётку ОБД, после сразу поставить ОБД в смену.
+        RequestBodySchedule body = requestBodySchedule(obdId);
 
-        //Метод будет отправлять POST запрос на /schedule/ создавать смену на ОБД
-        //запрос надо отправлять под учёткой root (берём токен)
+        Map<String, Object> wrapped = Map.of("data",body);
 
-//        Response response = authSpec(token)
-//                .post()
-//                .body();
+        Response response = authSpec(token)
+                .body(wrapped)
+                .when()
+                .post("/schedule/");
 
+        long id = response.then()
+                .statusCode(200)
+                .body("code",equalTo(1))
+                .body("id",notNullValue())
+                .extract()
+                .jsonPath()
+                .getLong("id");
 
-//        {
-//            "status_id": 1,
-//                "account_id": 28,
-//                "date_target": "2026-12-06",
-//                "hour": 11,
-//                "type": "1",
-//                "period": "2023-03",
-//                "permission_name": "Оператор БД",
-//                "shift": 1,
-//                "time_start": "",
-//                "time_end": "",
-//                "datetime_end": ""
-//        }
+        System.out.println("Получен код " + response.then().extract().path("code"));
 
-        //{"code":1,"id":36}
+        if (id <= 0) {
+            throw new IllegalStateException("id созданной смены должен быть больше 0, получено " + id);
+        }
 
     }
 
-    private RequestBodySchedule requestBodySchedule() {
+    private RequestBodySchedule requestBodySchedule(long obdId) {
+
+        if (obdId <= 0) {
+            throw new IllegalArgumentException("obdId должен быть больше нуля, получено " + obdId);
+        } else {
+            System.out.println("Получено : " + obdId);
+        }
+
+        System.out.println("Сборка ScheduleBody");
+
 
         RequestBodySchedule body = RequestBodySchedule.builder()
-                .accountId(12)
+                .accountId(obdId)
                 .dateTarget(LocalDate.now().toString())
                 .hour(11)
                 .type("1")

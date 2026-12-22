@@ -15,7 +15,7 @@ public class PresetRegistry {
 	private volatile AccountContext rootContext;
 
 	public void register(AccountPreset preset) {
-		Objects.requireNonNull(preset,"preset не должно быть null");
+		Objects.requireNonNull(preset,"preset не должен быть null");
 		validateId(preset.id());
 		presets.put(preset.id(),preset);
 	}

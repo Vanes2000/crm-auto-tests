@@ -2,6 +2,7 @@ package crm.preset.lifecycle;
 
 import crm.preset.api.account.AccountApiClient;
 import crm.preset.api.dto.RequestBodyFactory;
+import crm.preset.api.schedule.CreateSchedule;
 import crm.preset.auth.AuthApiClient;
 import crm.preset.config.DbConfig;
 import crm.preset.db.account.AccountRepository;
@@ -43,6 +44,8 @@ public class PresetLifecycle {
 		RequestBodyFactory factory = new RequestBodyFactory();
 		AccountPresetGenerator generator = new AccountPresetGenerator(apiClient, registry, factory);
 		AccountPreset obd = generator.generate(Role.OBD, rootContext);
+		CreateSchedule createSchedule = new CreateSchedule();
+		createSchedule.createSchedule(rootToken, obd.id());
 
 		ctx.setAttribute("obd", obd.id());
 		System.out.println(obd.id() + "ОБД создан и добавлен в контекст");
